@@ -2416,6 +2416,48 @@ html.gv-lock,html.gv-lock body{overflow:hidden!important}
 .gv-svg .tw{animation:gvtw 3s ease-in-out infinite}
 @keyframes gvtw{0%,100%{opacity:.3}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.gv-svg *{animation:none!important}.gv-svg .pr,.gv-svg .ty,.gv-svg .ph{opacity:1}}
+/* ===== Ajustes de celular y tablet (no cambian la vista de PC) ===== */
+/* Botones flotantes: abajo, uno a cada lado, y el inicio deja espacio para que no tapen las cifras */
+@media(max-width:900px){
+ .hero.hero{padding-bottom:96px!important}
+}
+@media(max-width:700px){
+ #cb_btn{left:12px!important;bottom:14px!important;padding:10px 14px!important;font-size:12px!important}
+ #wa-float,.wa{right:12px!important;bottom:14px!important;left:auto!important}
+}
+/* Videos: tres tarjetas en fila en tablet */
+@media(min-width:640px) and (max-width:900px){
+ #vg-videos .vv-g{grid-template-columns:repeat(3,1fr)!important;gap:14px!important}
+ #vg-videos .vv-gn{font-size:16px!important}
+}
+/* "Todo lo que necesitas": 3 columnas en tablet; en celular el último ocupa todo el ancho si queda solo */
+@media(min-width:600px) and (max-width:900px){
+ #vg-home .vh-g{grid-template-columns:repeat(3,1fr)!important}
+}
+@media(max-width:599px){
+ #vg-home .vh-g>*:last-child:nth-child(odd){grid-column:1/-1}
+}
+/* Ciudades y tipos: sin huecos */
+@media(min-width:600px) and (max-width:900px){
+ .zonas,#ciudadesgrid{grid-template-columns:repeat(4,1fr)!important}
+ #ciudadesgrid button{min-height:118px!important}
+}
+@media(max-width:599px){
+ .zonas>*:last-child:nth-child(odd),#ciudadesgrid>*:last-child:nth-child(odd){grid-column:1/-1}
+}
+@media(min-width:561px) and (max-width:900px){
+ .tipos>*:last-child:nth-child(odd){grid-column:1/-1}
+}
+/* Novedades: en tablet se ve en cuadrícula, sin tarjetas cortadas */
+@media(min-width:700px) and (max-width:1100px){
+ #vg-nov .vn-r{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));overflow:visible!important}
+ #vg-nov .vn-c{flex:none!important;min-width:0}
+}
+/* Película de fondo de la sección de cinemática: más suave en celular para que no compita con el texto */
+@media(max-width:700px){
+ #vg-inv .vi-vid{display:none!important}
+ #vg-inv .vi-bg[style]{opacity:.2!important}
+}
 
 </style>
 </head>
