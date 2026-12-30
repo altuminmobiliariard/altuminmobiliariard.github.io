@@ -5029,6 +5029,54 @@ window.awPublish=async function(){let j;try{j=awClean()}catch(e){awMsg(esc(Strin
   }catch(e){awMsg('No se pudo conectar con GitHub.')}};
 window.awInitTok=awTokUi;
 })();
+
+/* ===== Sugerir propiedades al cliente por correo ===== */
+(function(){
+const SB='https://altuminmobiliariard.github.io';
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const okMail=e=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e||'');
+function disp(){return (typeof PROPS!=='undefined'?PROPS:[]).filter(p=>p&&p.titulo&&(typeof activa==='function'?activa(p):true))}
+function score(c,p){const q=norm([c.interes,c.nombre].join(' ')).split(/[^a-z0-9]+/).filter(w=>w.length>3);const hay=norm([p.titulo,p.zona,p.tipo,p.op].join(' '));let s=0;q.forEach(w=>{if(hay.includes(w))s++});if(p.web)s+=0.5;return s}
+function link(p){return SB+'/#/propiedad/'+encodeURIComponent(p.id)}
+function texto(c,sel){
+  const emp=(typeof AJ!=='undefined'&&AJ.empresa&&AJ.empresa.nombre)||'Altum Inmobiliaria',tel=(typeof AJ!=='undefined'&&AJ.empresa&&AJ.empresa.tel)||'829-532-8768';
+  let t='Hola '+(String(c.nombre||'').split(' ')[0]||'')+',\n\nSegún lo que conversamos, te comparto propiedades que pueden interesarte:\n\n';
+  sel.forEach((p,i)=>{t+=(i+1)+'. '+p.titulo+'\n   '+(p.zona?'Zona: '+p.zona+'\n   ':'')+(p.op?p.op+': ':'')+(p.precio||'a consultar')+((p.hab||p.banos||p.m2)?'\n   '+[p.hab?p.hab+' hab':'',p.banos?p.banos+' baños':'',p.m2?p.m2+' m²':''].filter(Boolean).join(' · '):'')+'\n   Ver fotos y recorrido: '+link(p)+'\n\n'});
+  t+='Si alguna te interesa, respóndeme este correo o escríbeme por WhatsApp al '+tel+' y coordinamos una visita.\n\nSaludos,\n'+emp;return t}
+let CUR=null;
+function close(){const m=document.getElementById('sugBox');if(m)m.remove()}
+window.sugOpen=function(i){
+  const c=CONTACTS[i];if(!c)return;CUR=i;close();
+  const L=disp().map(p=>({p,s:score(c,p)})).sort((a,b)=>b.s-a.s).slice(0,14),pre=new Set(L.filter(x=>x.s>0.5).slice(0,3).map(x=>String(x.p.id)));
+  if(!pre.size)L.slice(0,3).forEach(x=>pre.add(String(x.p.id)));
+  const m=document.createElement('div');m.id='sugBox';m.style.cssText='position:fixed;inset:0;z-index:3000;background:rgba(3,8,20,.78);display:flex;align-items:flex-end;justify-content:center';
+  m.innerHTML=`<div style="width:100%;max-width:620px;max-height:92vh;overflow:auto;background:var(--card,#0f1a3a);color:inherit;border-radius:18px 18px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom))">
+   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:1.1rem">Sugerir propiedades a ${esc(c.nombre)}</b><button class="btn ghost sm" id="sugX">✕</button></div>
+   <div class="muted" style="margin:4px 0 10px">Interés anotado: ${esc(c.interes||'—')}. Marca las propiedades y revisa el correo. El correo solo sale cuando tú lo envías desde tu Gmail.</div>
+   <label>Correo del cliente</label><input id="sugMail" type="email" value="${esc(c.correo||'')}" placeholder="cliente@correo.com">
+   <label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input id="sugOpt" type="checkbox" style="width:auto" ${c.optin?'checked':''}> El cliente aceptó recibir propiedades por correo</label>
+   <div style="margin-top:10px"><b>Propiedades</b></div><div id="sugL">${L.length?L.map(x=>`<label style="display:flex;gap:10px;align-items:center;padding:6px 0"><input type="checkbox" style="width:auto" data-id="${esc(String(x.p.id))}" ${pre.has(String(x.p.id))?'checked':''}><span><b>${esc(x.p.titulo)}</b> <span class="muted">· ${esc(x.p.zona||'')} · ${esc(x.p.op||'')} · ${esc(x.p.precio||'a consultar')}${x.p.web?'':' · (no está en la web)'}</span></span></label>`).join(''):'<div class="muted">No hay propiedades disponibles.</div>'}</div>
+   <label>Asunto</label><input id="sugAs" value="Propiedades para ti · Altum Inmobiliaria">
+   <label>Mensaje (puedes editarlo)</label><textarea id="sugTx" rows="11" style="width:100%"></textarea>
+   <div id="sugMsg" class="muted" style="margin-top:6px"></div>
+   <div class="actions" style="margin-top:10px;flex-wrap:wrap"><button class="btn solid" id="sugG">Abrir en Gmail</button><button class="btn ghost" id="sugM">Abrir en mi correo</button><button class="btn ghost" id="sugC">Copiar</button></div></div>`;
+  document.body.appendChild(m);
+  const sel=()=>[...m.querySelectorAll('#sugL input:checked')].map(e=>disp().find(p=>String(p.id)===e.dataset.id)).filter(Boolean);
+  const refresh=()=>{document.getElementById('sugTx').value=texto(c,sel())};refresh();
+  m.querySelector('#sugL').addEventListener('change',refresh);m.querySelector('#sugX').onclick=close;m.onclick=e=>{if(e.target===m)close()};
+  const msg=h=>{document.getElementById('sugMsg').innerHTML=h};
+  async function guardar(){const em=document.getElementById('sugMail').value.trim();if(!okMail(em)){msg('Escribe un correo válido del cliente.');return null}
+    if(!document.getElementById('sugOpt').checked&&!confirm('No marcaste que el cliente aceptó recibir correos. ¿Continuar de todos modos?'))return null;
+    c.correo=em;c.optin=document.getElementById('sugOpt').checked;c.sugerido=new Date().toISOString().slice(0,10);try{await save('altum_contacts',CONTACTS)}catch(e){}
+    return{em,as:document.getElementById('sugAs').value,tx:document.getElementById('sugTx').value}}
+  document.getElementById('sugG').onclick=async()=>{const r=await guardar();if(!r)return;window.open('https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(r.em)+'&su='+encodeURIComponent(r.as)+'&body='+encodeURIComponent(r.tx),'_blank');msg('Gmail abierto con el correo listo. Revísalo y toca Enviar.')};
+  document.getElementById('sugM').onclick=async()=>{const r=await guardar();if(!r)return;location.href='mailto:'+r.em+'?subject='+encodeURIComponent(r.as)+'&body='+encodeURIComponent(r.tx)};
+  document.getElementById('sugC').onclick=async()=>{const r=await guardar();if(!r)return;try{await navigator.clipboard.writeText('Para: '+r.em+'\nAsunto: '+r.as+'\n\n'+r.tx);msg('Copiado.')}catch(e){msg('No se pudo copiar.')}}
+};
+const _rc=window.renderContactos;
+if(typeof _rc==='function'){window.renderContactos=function(){_rc.apply(this,arguments);try{document.querySelectorAll('#contactos > .row').forEach((row,i)=>{if(!CONTACTS[i]||row.querySelector('.sugBtn'))return;const b=document.createElement('button');b.className='btn ghost sm sugBtn';b.textContent=CONTACTS[i].correo?'✉ Sugerir':'✉ Correo';b.onclick=()=>sugOpen(i);const box=row.children[1];if(box)box.insertBefore(b,box.lastElementChild)})}catch(e){}}}
+if(typeof renderContactos==='function'&&document.getElementById('contactos'))try{window.renderContactos()}catch(e){}
+})();
 </script>
 </body>
 </html>
