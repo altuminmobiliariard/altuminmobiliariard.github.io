@@ -1,0 +1,2 @@
+VOZ DEL RECORRIDO (boton "Escuchar"): reel-es.mp3 (espanol, Renata) y reel-en.mp3 (ingles, los demas idiomas). Ya incluidos.
+Tambien: escena-a.mp3, escena-b.mp3, escena-c.mp3 para el boton "Activar voz" de las escenas (opcional).

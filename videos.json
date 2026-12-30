@@ -1,0 +1,7 @@
+{
+  "videos": [
+    {"titulo": "¿Cómo se compra una casa?", "descripcion": "Con voz · De la visión a las llaves, paso a paso", "url": "como-se-compra-una-casa.mp4", "poster": "poster-compra.jpg"},
+    {"titulo": "Recorrido Altum Inmobiliaria", "descripcion": "Con voz en español · Conoce nuestras propiedades", "url": "recorrido.mp4", "poster": "poster-recorrido.jpg"},
+    {"titulo": "Altum Real Estate Tour", "descripcion": "Voiced in English · Discover our properties", "url": "recorrido-en.mp4", "poster": "poster-recorrido-en.jpg"}
+  ]
+}

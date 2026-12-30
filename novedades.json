@@ -1,0 +1,8 @@
+{
+  "novedades": [
+    {"tag": "Nuevo", "titulo": "Cinemática Altum Terrenos", "texto": "Elige un terreno y viaja del mapa al punto exacto, con precio y detalles.", "accion": "terrenos", "fecha": "29 dic 2026"},
+    {"tag": "Servicio", "titulo": "Publica tu propiedad con Altum", "texto": "Sube tus fotos y recibe tu página con recorrido virtual automático.", "enlace": "#vende", "fecha": "29 dic 2026"},
+    {"tag": "Nuevo", "titulo": "Galería con zoom", "texto": "Mira cada foto con flechas, zoom y pantalla completa.", "enlace": "#propiedades", "fecha": "29 dic 2026"},
+    {"tag": "Servicio", "titulo": "Asistente 24/7", "texto": "Pregunta por propiedades a cualquier hora, sin registrarte.", "accion": "chat", "fecha": "29 dic 2026"}
+  ]
+}
