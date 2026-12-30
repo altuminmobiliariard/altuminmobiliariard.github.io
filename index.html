@@ -2497,6 +2497,23 @@ html.gv-lock,html.gv-lock body{overflow:hidden!important}
 @media(min-width:900px){#vgInst.on{display:none}}
 @media print{#vgTab,#vgAnn,#vgBan,#vgInst{display:none!important}}
 .is-app #wa-float{display:none!important}
+/* ===== Mejoras app: bienvenida, barra de contacto, tacto nativo ===== */
+.is-app{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+.is-app #vgTab,.is-app #vgCta,.is-app #vgBan{-webkit-user-select:none;user-select:none}
+#vgSp{position:fixed;inset:0;z-index:2000;background:radial-gradient(120% 90% at 50% 30%,#12204d 0%,#050B1C 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,visibility .5s}
+#vgSp.off{opacity:0;visibility:hidden}
+#vgSp img{width:104px;height:104px;border-radius:24px;box-shadow:0 20px 60px rgba(194,160,106,.25);animation:vgp 1.4s ease-in-out infinite alternate}
+#vgSp b{font:500 1.7rem Georgia,serif;letter-spacing:.2em;color:#C2A06A}
+#vgSp span{font:600 .72rem system-ui,sans-serif;letter-spacing:.32em;color:#fff;opacity:.8}
+@keyframes vgp{from{transform:scale(.96)}to{transform:scale(1.03)}}
+#vgCta{display:none}
+.is-app #vgCta.on{display:flex;position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:895;gap:8px}
+#vgCta a,#vgCta button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:14px;padding:13px 8px;font:700 .86rem system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px rgba(5,11,28,.4)}
+#vgCta .cw{background:#25D366;color:#06210f;flex:1.6}
+#vgCta .cl{background:#0B1433;color:#fff;border:1px solid #C2A06A}
+#vgCta .cs{background:#C2A06A;color:#0B1433;flex:1}
+.is-app.has-cta #cb_btn{bottom:calc(142px + env(safe-area-inset-bottom))!important}
+@media(prefers-reduced-motion:reduce){#vgSp img{animation:none}}
 
 </style>
 </head>
@@ -5351,7 +5368,7 @@ var pan=D.createElement('div');pan.id='vgAnn';pan.setAttribute('role','dialog');
 pan.innerHTML='<div class="sh"><div class="hd"><b>Anuncios</b><button class="x" type="button" aria-label="Cerrar">×</button></div><div id="vgAnnL"></div><button class="nt" id="vgNt" type="button" style="display:none">🔔 Avisarme de nuevos anuncios</button></div>';
 var ban=D.createElement('div');ban.id='vgBan';
 var inst=D.createElement('div');inst.id='vgInst';
-function mount(){D.body.appendChild(tab);D.body.appendChild(pan);D.body.appendChild(ban);D.body.appendChild(inst);
+function mount(){D.body.appendChild(cta);ctaUpdate();D.body.appendChild(tab);D.body.appendChild(pan);D.body.appendChild(ban);D.body.appendChild(inst);
   tab.querySelector('#vgTabA').onclick=openAnn;pan.querySelector('.x').onclick=closeAnn;pan.onclick=function(e){if(e.target===pan)closeAnn()};
   D.addEventListener('keydown',function(e){if(e.key==='Escape')closeAnn()});
   var nt=pan.querySelector('#vgNt');if('Notification' in window&&Notification.permission==='default'){nt.style.display='block';nt.onclick=function(){Notification.requestPermission().then(function(r){nt.style.display='none';if(r==='granted')notify(unseen()[0])})}}
@@ -5377,6 +5394,18 @@ function maybeInstall(){if(app||sa)return;var t=+ls('altum_inst_x')||0;if(Date.n
   inst.innerHTML='<img src="icon-192.png" alt=""><span><b>App de Altum</b><br>'+(DEF?'Instálala y recibe anuncios de nuevas propiedades.':'En Safari toca Compartir y luego "Añadir a pantalla de inicio".')+'</span>'+(DEF?'<button class="vb" type="button">Instalar</button>':'')+'<button class="x" type="button" aria-label="Cerrar">×</button>';
   var b=inst.querySelector('.vb');if(b)b.onclick=function(){DEF.prompt();DEF=null;inst.classList.remove('on')};
   inst.querySelector('.x').onclick=function(){ls('altum_inst_x',String(Date.now()));inst.classList.remove('on')};inst.classList.add('on')}
+/* bienvenida (una vez por sesión) */
+if(app){var seenSp=false;try{seenSp=sessionStorage.getItem('altum_sp')==='1';sessionStorage.setItem('altum_sp','1')}catch(e){}
+  if(!seenSp){var sp=D.createElement('div');sp.id='vgSp';sp.innerHTML='<img src="icon-192.png" alt=""><b>ALTUM</b><span>INMOBILIARIA</span>';
+    (D.body?Promise.resolve():new Promise(function(r){D.addEventListener('DOMContentLoaded',r)})).then(function(){D.body.appendChild(sp);setTimeout(function(){sp.classList.add('off');setTimeout(function(){sp.remove()},600)},1100)})}}
+/* barra de contacto en cada propiedad */
+var cta=D.createElement('div');cta.id='vgCta';
+function ctaUpdate(){var h=location.hash||'';var on=app&&/^#\/propiedad\//.test(h);cta.classList.toggle('on',on);H.classList.toggle('has-cta',on);if(!on)return;
+  var h1=D.querySelector('h1'),tt=(h1&&h1.innerText||D.title||'una propiedad').replace(/\s+/g,' ').trim().slice(0,90);
+  var msg='Hola Altum, me interesa: '+tt+' '+location.href;
+  cta.innerHTML='<a class="cw" href="https://wa.me/18295328768?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Me interesa</a><a class="cl" href="tel:+18295328768">Llamar</a>'+(navigator.share?'<button class="cs" type="button">Compartir</button>':'');
+  var b=cta.querySelector(".cs");if(b)b.onclick=function(){navigator.share({title:tt,text:tt+' · Altum Inmobiliaria',url:location.href}).catch(function(){})}}
+addEventListener('hashchange',function(){setTimeout(ctaUpdate,350)});
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount);else mount();
 })();
 
