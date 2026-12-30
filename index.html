@@ -5380,6 +5380,33 @@ function maybeInstall(){if(app||sa)return;var t=+ls('altum_inst_x')||0;if(Date.n
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount);else mount();
 })();
 
+/* ===== Editor de textos de la web (sitio.json, lo edita el CRM) ===== */
+(function(){
+var P=[];function rx(a){return new RegExp(a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi')}var busy=false,tm=0;
+var ATTR=['placeholder','alt','title','aria-label'];
+function okHref(v){return /^(https:\/\/|tel:|mailto:|#|\.\/|\/)/.test(v)}
+function apply(root){
+  if(!P.length)return;busy=true;
+  try{
+    var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}});
+    var n,list=[];while((n=w.nextNode()))list.push(n);
+    list.forEach(function(t){var v=t.nodeValue,o=v;P.forEach(function(r){v=v.replace(r.r,function(){return r.b})});if(v!==o)t.nodeValue=v});
+    (root||document.body).querySelectorAll('*').forEach(function(el){
+      ATTR.forEach(function(a){var v=el.getAttribute&&el.getAttribute(a);if(!v)return;var o=v;P.forEach(function(r){v=v.replace(r.r,function(){return r.b})});if(v!==o)el.setAttribute(a,v)});
+      var h=el.getAttribute&&el.getAttribute('href');if(h){var o2=h;P.forEach(function(r){h=h.replace(r.r,function(){return r.b})});if(h!==o2&&okHref(h))el.setAttribute('href',h)}
+    });
+  }catch(e){}
+  busy=false}
+function sched(){clearTimeout(tm);tm=setTimeout(function(){apply()},250)}
+function start(){
+  fetch('sitio.json?t='+Math.floor(Date.now()/300000)).then(function(r){return r.ok?r.json():{}}).then(function(j){
+    P=(j.textos||[]).filter(function(r){return r&&typeof r.buscar==='string'&&typeof r.nuevo==='string'&&r.buscar.length>0&&r.nuevo.toLowerCase().indexOf(r.buscar.toLowerCase())<0}).slice(0,60).map(function(r){return{a:r.buscar,b:r.nuevo,r:rx(r.buscar)}});
+    if(!P.length)return;apply();
+    new MutationObserver(function(){if(!busy)sched()}).observe(document.body,{childList:true,subtree:true,characterData:true});
+  }).catch(function(){})}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
 </script>
 </body>
 </html>
