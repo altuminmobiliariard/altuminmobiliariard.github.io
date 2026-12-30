@@ -1742,11 +1742,8 @@ Eres el agente de atención al cliente de Altum Inmobiliaria, en Santiago, Repú
 <div class="toast" id="toast"></div>
 
 <script type="module">
-import { initializeApp } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/app/+esm";
-import { getFirestore, doc, getDoc, setDoc } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/firestore/+esm";
-import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, createUserWithEmailAndPassword } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/auth/+esm";
-import { GoogleAuthProvider, signInWithPopup, getAuth as getAuth2 } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/auth/+esm";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "https://cdn.jsdelivr.net/npm/firebase@10.12.2/storage/+esm";
+import { initializeApp, getFirestore, doc, getDoc, setDoc, getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail, createUserWithEmailAndPassword, GoogleAuthProvider, signInWithPopup, getStorage, ref, uploadBytes, getDownloadURL } from "./fb.js";
+const getAuth2 = getAuth;
 const firebaseConfig = {
   apiKey: "AIzaSyBAUit_aSl0s4uJOHJmFjiACmbS3rHiYLM",
   authDomain: "altum-crm.firebaseapp.com",
@@ -2103,7 +2100,7 @@ $('c_etapa').innerHTML=STAGES.map(s=>`<option>${s}</option>`).join('');
 let ONLINE=true;
 function setSync(ok){ONLINE=ok;$('syncst').classList.toggle('off',!ok);$('synctxt').textContent=ok?'Sincronizado con la nube':'Solo en este dispositivo'}
 let FBDEAD=false;
-async function fbWait(){ if(window.__fbReady||FBDEAD) return; await new Promise(r=>{const t=setTimeout(()=>{FBDEAD=true;r()},5000);window.addEventListener('firebase-ready',()=>{clearTimeout(t);r()},{once:true})}); }
+async function fbWait(){ if(window.__fbReady||FBDEAD) return; await new Promise(r=>{const t=setTimeout(()=>{FBDEAD=true;r()},15000);window.addEventListener('firebase-ready',()=>{clearTimeout(t);r()},{once:true})}); }
 async function load(key,seed){
   try{ const v=localStorage.getItem(key); if(v) seed = JSON.parse(v); }catch(e){}
   try{
@@ -3482,7 +3479,13 @@ function paintWho(u){const f=document.querySelector('.sidefoot');if(!f)return;le
   w.innerHTML='';const t=document.createElement('span');t.textContent=u.email||'';const b=document.createElement('button');b.type='button';b.textContent='Cerrar sesión';b.onclick=()=>{window.__signOut(window.__auth).then(()=>location.reload())};w.append(t,b)}
 async function boot(){
   await fbWait();
-  if(FBDEAD||!window.__auth||!window.__onAuth){init();return}  /* sin Firebase: modo local, sin login */
+  if(FBDEAD||!window.__auth||!window.__onAuth){
+    if(location.protocol==='file:'||location.hostname==='localhost'){init();return}
+    /* en la web publicada nunca se abre sin login: se pide reintentar */
+    const L0=$('login');L0.classList.add('on');
+    L0.querySelectorAll('input,label,#lgReset').forEach(e=>e.style.display='none');
+    $('lgErr').textContent='No se pudo conectar con Firebase. Revisa tu internet y toca Reintentar.';$('lgBtn').textContent='Reintentar';
+    $('loginForm').onsubmit=ev=>{ev.preventDefault();location.reload()};return}
   const L=$('login'),E=$('lgErr');
   
   $('loginForm').onsubmit=async ev=>{ev.preventDefault();E.textContent='';E.style.color='';$('lgBtn').disabled=true;

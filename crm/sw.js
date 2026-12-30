@@ -1,6 +1,6 @@
 /* Altum CRM · service worker: abre sin internet y avisa cuando hay versión nueva */
-const V = 'altum-crm-v1';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
+const V = 'altum-crm-v2';
+const SHELL = ['./', 'index.html', 'fb.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).catch(() => {}));
 });
