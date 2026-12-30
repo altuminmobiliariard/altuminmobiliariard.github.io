@@ -1,0 +1,24 @@
+{
+  "name": "ALTUM CRM",
+  "short_name": "Altum CRM",
+  "description": "Panel privado de Altum Inmobiliaria: propiedades, clientes, tareas y administración de la página web.",
+  "lang": "es-DO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#070913",
+  "theme_color": "#070913",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Tareas", "url": "./#mistareas", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Contactos", "url": "./#contactos", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Propiedades", "url": "./#propiedades", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Administrar mi web", "url": "./#adminweb", "icons": [{"src": "icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}
