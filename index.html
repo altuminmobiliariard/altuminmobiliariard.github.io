@@ -2458,6 +2458,44 @@ html.gv-lock,html.gv-lock body{overflow:hidden!important}
  #vg-inv .vi-vid{display:none!important}
  #vg-inv .vi-bg[style]{opacity:.2!important}
 }
+/* ===== Modo app (instalada / tiendas) + anuncios ===== */
+#vgTab,#vgAnn,#vgInst{display:none}
+.is-app #vgTab{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(11,20,51,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid rgba(194,160,106,.35);padding:6px 6px calc(6px + env(safe-area-inset-bottom));justify-content:space-around;align-items:flex-end}
+#vgTab a,#vgTab button{flex:1;background:none;border:0;color:#aab3cc;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 10.5px/1.1 inherit;font-family:inherit;padding:5px 0;position:relative;text-decoration:none;cursor:pointer;letter-spacing:.02em}
+#vgTab svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#vgTab .on{color:#C2A06A}
+#vgTab .bd{position:absolute;top:0;left:calc(50% + 6px);min-width:16px;height:16px;border-radius:9px;background:#d64545;color:#fff;font-size:10px;display:none;align-items:center;justify-content:center;padding:0 4px}
+.is-app body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.is-app #cb_btn{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.is-app #wa-float,.is-app .wa{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+.is-app #nav{display:none!important}
+#vgAnn.on{display:flex;position:fixed;inset:0;z-index:950;background:rgba(5,11,28,.72);align-items:flex-end;justify-content:center}
+#vgAnn .sh{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:#F7F3EA;color:#0B1433;border-radius:22px 22px 0 0;padding:18px 18px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.4)}
+@media(min-width:700px){#vgAnn.on{align-items:center}#vgAnn .sh{border-radius:22px}}
+#vgAnn .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+#vgAnn .hd b{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;font-weight:500}
+#vgAnn .x{background:none;border:0;font-size:26px;color:#0B1433;cursor:pointer;line-height:1}
+#vgAnn .it{background:#fff;border:1px solid rgba(11,20,51,.1);border-radius:16px;overflow:hidden;margin-top:12px;box-shadow:0 6px 20px rgba(11,20,51,.06)}
+#vgAnn .it img{width:100%;height:160px;object-fit:cover;display:block}
+#vgAnn .bd2{padding:14px 16px 16px}
+#vgAnn .tg{display:inline-block;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#8a6a2f;font-weight:700}
+#vgAnn .it h4{margin:4px 0 6px;font-size:1.05rem}
+#vgAnn .it p{margin:0;font-size:.9rem;line-height:1.5;color:#3a4260}
+#vgAnn .it .dt{font-size:.74rem;color:#7a819a;margin-top:8px}
+#vgAnn .go{display:inline-block;margin-top:12px;background:#0B1433;color:#fff;border-radius:999px;padding:10px 18px;font-size:.85rem;text-decoration:none;font-weight:600}
+#vgAnn .nt{display:block;width:100%;margin-top:14px;background:none;border:1px solid #C2A06A;color:#8a6a2f;border-radius:999px;padding:11px;font-weight:600;cursor:pointer}
+#vgAnn .em{padding:30px 10px;text-align:center;color:#7a819a}
+#vgBan{display:none;position:fixed;left:10px;right:10px;top:calc(10px + env(safe-area-inset-top));z-index:940;background:#0B1433;color:#fff;border:1px solid #C2A06A;border-radius:14px;padding:11px 14px;font-size:.85rem;align-items:center;gap:10px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+#vgBan.on{display:flex}#vgBan span{flex:1}#vgBan b{color:#C2A06A}
+#vgBan button{background:none;border:0;color:#fff;font-size:20px;cursor:pointer}
+#vgBan .vb{background:#C2A06A;color:#0B1433;border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:700}
+#vgInst.on{display:flex;position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:930;background:#fff;color:#0B1433;border:1px solid rgba(11,20,51,.12);border-radius:16px;padding:12px 14px;align-items:center;gap:12px;box-shadow:0 14px 44px rgba(11,20,51,.28);font-size:.84rem;max-width:460px}
+#vgInst img{width:42px;height:42px;border-radius:10px}
+#vgInst span{flex:1;line-height:1.35}
+#vgInst .vb{background:#0B1433;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:700;font-size:.8rem;cursor:pointer}
+#vgInst .x{background:none;border:0;font-size:20px;color:#7a819a;cursor:pointer}
+@media(min-width:900px){#vgInst.on{display:none}}
+@media print{#vgTab,#vgAnn,#vgBan,#vgInst{display:none!important}}
 
 </style>
 </head>
@@ -5284,6 +5322,61 @@ d.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='am_f')retu
   if(n1!==n2){msg('Las contraseñas no coinciden.');return}
   mk(n1).then(function(r){sv(K,{e:em,s:r.s,h:r.h});var b=d.querySelector('#am .tabs button[data-t=in]');if(b)b.click();setTimeout(function(){msg('Contraseña guardada. Ya puedes iniciar sesión.',true)},60)});return}
 },true);
+})();
+
+/* ===== Modo app, anuncios y botón de instalar ===== */
+(function(){
+var D=document,H=D.documentElement;
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+var q=location.search.indexOf('app=1')>-1;
+var sa=false;try{sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||D.referrer.indexOf('android-app://')===0}catch(e){}
+if(q)try{sessionStorage.setItem('altum_app','1')}catch(e){}
+var app=sa||q||(function(){try{return sessionStorage.getItem('altum_app')==='1'}catch(e){return false}})();
+if(app)H.classList.add('is-app');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]})}
+function okUrl(u){u=String(u||'');return /^(#|https:\/\/|tel:\+?[\d]+$|mailto:[^\s]+$)/.test(u)?u:''}
+function okImg(u){u=String(u||'');return /^https:\/\//.test(u)||/^[\w.\/-]+\.(jpg|jpeg|png|webp)$/i.test(u)?u:''}
+var ANN=[];
+function seen(){try{return JSON.parse(ls('altum_ann_seen')||'[]')}catch(e){return[]}}
+function unseen(){var s=seen();return ANN.filter(function(a){return s.indexOf(a.id)<0})}
+function badge(){var n=unseen().length,b=D.getElementById('vgBd');if(b){b.textContent=n>9?'9+':n;b.style.display=n?'flex':'none'}}
+/* barra inferior (solo app) */
+var I={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6"/>',build:'<path d="M4 21V5l8-3v19M12 9l8 3v9M8 8h.01M8 12h.01M8 16h.01M16 15h.01M16 18h.01"/>',bell:'<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 7H4s2-1 2-7M10 20a2 2 0 004 0"/>',plus:'<path d="M12 5v14M5 12h14"/>',chat:'<path d="M21 12a8 8 0 01-11.5 7.2L4 20l1.2-4.3A8 8 0 1121 12z"/>'};
+function ic(k){return '<svg viewBox="0 0 24 24">'+I[k]+'</svg>'}
+var tab=D.createElement('nav');tab.id='vgTab';tab.setAttribute('aria-label','Menú de la app');
+tab.innerHTML='<a href="#inicio" data-h="#inicio">'+ic('home')+'Inicio</a><a href="#propiedades" data-h="#propiedades">'+ic('build')+'Propiedades</a><button type="button" id="vgTabA">'+ic('bell')+'Anuncios<span class="bd" id="vgBd"></span></button><a href="#vende" data-h="#vende">'+ic('plus')+'Publicar</a><a href="https://wa.me/18295328768" target="_blank" rel="noopener">'+ic('chat')+'WhatsApp</a>';
+/* panel de anuncios */
+var pan=D.createElement('div');pan.id='vgAnn';pan.setAttribute('role','dialog');pan.setAttribute('aria-modal','true');pan.setAttribute('aria-label','Anuncios');
+pan.innerHTML='<div class="sh"><div class="hd"><b>Anuncios</b><button class="x" type="button" aria-label="Cerrar">×</button></div><div id="vgAnnL"></div><button class="nt" id="vgNt" type="button" style="display:none">🔔 Avisarme de nuevos anuncios</button></div>';
+var ban=D.createElement('div');ban.id='vgBan';
+var inst=D.createElement('div');inst.id='vgInst';
+function mount(){D.body.appendChild(tab);D.body.appendChild(pan);D.body.appendChild(ban);D.body.appendChild(inst);
+  tab.querySelector('#vgTabA').onclick=openAnn;pan.querySelector('.x').onclick=closeAnn;pan.onclick=function(e){if(e.target===pan)closeAnn()};
+  D.addEventListener('keydown',function(e){if(e.key==='Escape')closeAnn()});
+  var nt=pan.querySelector('#vgNt');if('Notification' in window&&Notification.permission==='default'){nt.style.display='block';nt.onclick=function(){Notification.requestPermission().then(function(r){nt.style.display='none';if(r==='granted')notify(unseen()[0])})}}
+  function mark(){var h=location.hash||'#inicio';tab.querySelectorAll('a[data-h]').forEach(function(a){a.classList.toggle('on',a.dataset.h===h.split('/')[0])})}
+  addEventListener('hashchange',mark);mark();loadAnn();setTimeout(maybeInstall,25000)}
+function renderAnn(){var L=D.getElementById('vgAnnL');if(!ANN.length){L.innerHTML='<div class="em">Por ahora no hay anuncios. Vuelve pronto.</div>';return}
+  var s=seen();L.innerHTML=ANN.map(function(a){var im=okImg(a.imagen),u=okUrl(a.enlace);
+    return '<div class="it">'+(im?'<img loading="lazy" alt="" src="'+esc(im)+'">':'')+'<div class="bd2"><span class="tg">'+esc(a.tipo||'Anuncio')+(s.indexOf(a.id)<0?' · nuevo':'')+'</span><h4>'+esc(a.titulo)+'</h4><p>'+esc(a.texto)+'</p>'+(u?'<a class="go" href="'+esc(u)+'"'+(u.charAt(0)==='#'?'':' target="_blank" rel="noopener"')+'>'+esc(a.boton||'Ver más')+'</a>':'')+(a.fecha?'<div class="dt">'+esc(a.fecha)+'</div>':'')+'</div></div>'}).join('')}
+function openAnn(){renderAnn();pan.classList.add('on');H.style.overflow='hidden';ls('altum_ann_seen',JSON.stringify(ANN.map(function(a){return a.id})));badge();ban.classList.remove('on')}
+function closeAnn(){pan.classList.remove('on');H.style.overflow=''}
+window.vgAnuncios=openAnn;
+function notify(a){if(!a||!('Notification' in window)||Notification.permission!=='granted')return;try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(function(r){r.showNotification('Altum Inmobiliaria',{body:a.titulo,icon:'icon-192.png',badge:'icon-192.png',tag:'ann-'+a.id})})}catch(e){}}
+function loadAnn(){fetch('anuncios.json?t='+Math.floor(Date.now()/600000)).then(function(r){return r.ok?r.json():{}}).then(function(j){
+    var hoy=new Date(Date.now()-4*36e5).toISOString().slice(0,10);
+    ANN=(j.anuncios||[]).filter(function(a){return a&&a.id&&a.titulo&&(!a.vence||a.vence>=hoy)}).slice(0,30);badge();
+    var n=unseen();if(n.length){var a=n[0];ban.innerHTML='<span><b>'+esc(a.tipo||'Anuncio')+':</b> '+esc(a.titulo)+'</span><button class="vb" type="button">Ver</button><button type="button" aria-label="Cerrar">×</button>';
+      ban.querySelector('.vb').onclick=openAnn;ban.querySelectorAll('button')[1].onclick=function(){ban.classList.remove('on')};ban.classList.add('on');setTimeout(function(){ban.classList.remove('on')},12000);notify(a)}
+  }).catch(function(){})}
+/* instalar */
+var DEF=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();DEF=e});
+function maybeInstall(){if(app||sa)return;var t=+ls('altum_inst_x')||0;if(Date.now()-t<14*864e5)return;
+  var ios=/iphone|ipad|ipod/i.test(navigator.userAgent)&&!/crios|fxios/i.test(navigator.userAgent);if(!DEF&&!ios)return;
+  inst.innerHTML='<img src="icon-192.png" alt=""><span><b>App de Altum</b><br>'+(DEF?'Instálala y recibe anuncios de nuevas propiedades.':'En Safari toca Compartir y luego "Añadir a pantalla de inicio".')+'</span>'+(DEF?'<button class="vb" type="button">Instalar</button>':'')+'<button class="x" type="button" aria-label="Cerrar">×</button>';
+  var b=inst.querySelector('.vb');if(b)b.onclick=function(){DEF.prompt();DEF=null;inst.classList.remove('on')};
+  inst.querySelector('.x').onclick=function(){ls('altum_inst_x',String(Date.now()));inst.classList.remove('on')};inst.classList.add('on')}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',mount);else mount();
 })();
 
 </script>

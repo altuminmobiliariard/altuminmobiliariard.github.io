@@ -1,1 +1,24 @@
-{"name":"Altum Inmobiliaria","short_name":"Altum","start_url":"./index.html","scope":"./","display":"standalone","background_color":"#050B1C","theme_color":"#0B1433","lang":"es","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
+{
+  "id": "/?app=1",
+  "name": "Altum Inmobiliaria",
+  "short_name": "Altum",
+  "description": "Casas, apartamentos, villas, terrenos y locales en Santiago y toda República Dominicana. Recorridos virtuales, mapa 3D y anuncios de nuevas propiedades.",
+  "lang": "es-DO",
+  "dir": "ltr",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#050B1C",
+  "theme_color": "#0B1433",
+  "categories": ["business", "lifestyle", "shopping"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Propiedades", "url": "./?app=1#propiedades", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]},
+    {"name": "Publicar mi propiedad", "url": "./?app=1#vende", "icons": [{"src": "icon-192.png", "sizes": "192x192"}]}
+  ]
+}
